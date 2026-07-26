@@ -343,14 +343,14 @@ func mapSyllables(glyphs []Glyph, slashes []int, wlen int) Word {
 	return word
 }
 
-// smartWordToGlyphs converts a string word to a glyph Word.
+// SmartWordToGlyphs converts a string word to a glyph Word.
 // If the word has a dictionary prefix (e.g. "en:shadow"), we use that.
 // Otherwise, we search through some known IPA dictionaries to try to find it.
 // And if that fails, we assume the word is a sequence of phonemes
 // (e.g. "SH-fEEt-R-All").
 // Syllables are separated by "/", and when doing IPA conversion we do a
 // best-effort heuristic mapping.
-func smartWordToGlyphs(word string) (Word, error) {
+func SmartWordToGlyphs(word string) (Word, error) {
 	if lang, w, ok := strings.Cut(word, ":"); ok {
 		if lang == "" || lang == "firstones" {
 			return phonemesToGlyphs(w)

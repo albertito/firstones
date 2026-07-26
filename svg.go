@@ -287,7 +287,7 @@ func wordsToSVG(words []string) (SVG, int, int, error) {
 	// wordsG contains the words, as syllables of Glyphs.
 	wordsG := []Word{}
 	for _, word := range words {
-		wordG, err := smartWordToGlyphs(word)
+		wordG, err := SmartWordToGlyphs(word)
 		if err != nil {
 			return svg, 0, 0, fmt.Errorf(
 				"error converting %q to glyphs: %v", word, err)
